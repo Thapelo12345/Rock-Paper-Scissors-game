@@ -8,9 +8,10 @@ export default function Rules({ setShowRules }: PROP) {
   const { bonus } = useContext(myBonus);
 
   return (
-    <div className="flex flex-col items-center bg-white w-fit p-4 rounded-lg">
+    <dialog open aria-labelledby="rules-heading" className="static my-auto flex flex-col items-center bg-white w-fit p-4 rounded-lg">
+      
       <div className="flex flex-row items-center justify-center md:justify-between p-2 my-2 w-full">
-        <h1 className="text-2xl text-black/40" 
+        <h1 id="rules-heading" className="text-2xl text-black/40" 
         style={{ fontWeight: 700 }}>
           RULES
         </h1>
@@ -39,6 +40,6 @@ export default function Rules({ setShowRules }: PROP) {
             style={{ width: "85%", height: "85%" }}
           />
       </button>
-    </div>
+    </dialog>
   );
 }

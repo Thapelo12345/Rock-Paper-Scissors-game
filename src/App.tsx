@@ -17,14 +17,14 @@ function App() {
   const [bonus, setBonus] = useState(score >= 10 ? true : false);
 
   return (
-    <div className="relative h-screen flex flex-col items-center justify-between gap-0 max-w-341.5 pt-10 lg:pt-0">
+    <div className="relative h-[85%] flex flex-col items-center justify-between gap-0 max-w-341.5 pt-10 lg:pt-0">
       <myBonus.Provider value={{ bonus, setBonus }}>
         <myContext.Provider value={{ userSelection, setUserSelection }}>
           <myScore.Provider value={{ score, setScore }}>
             <div
-              className={`absolute ${showRules ? "flex" : "hidden"} flex-col items-center justify-center inset-0 w-full h-full bg-black/40 z-20`}
+              className={`fixed ${showRules ? "flex" : "hidden"} flex-col items-center justify-start inset-0 w-full h-full overflow-y-auto bg-black/40 z-20`}
             >
-              <Rules setShowRules={setShowRules} />
+              {showRules && <Rules setShowRules={setShowRules} />}
             </div>
             <GameHeader />
             {userSelection === "" ? <Selector /> : <Result />}
